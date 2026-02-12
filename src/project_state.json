@@ -1,0 +1,338 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Cute romantic animated apology website with night-sky theme, teddy bear landing, interactive apology boxes, memory section updated to show 3 photos individually (no photo-tree), and final yes/no forgiveness scene with animations and optional music.",
+  "architectural_notes": [
+    "Remove or minimize any intentional transition delay between landing and the 5-box section; keep fade but make it feel instant.",
+    "Box 4 (Surprise 🎁) should display 3 photos individually (single-single) instead of a tree collage; each photo tap triggers the heart-shower animation.",
+    "Box 4 should reference the newly uploaded baby-holding photo as a static asset (or otherwise reliable source) so it renders correctly in production builds."
+  ],
+  "known_issues": [
+    "Background song never starts (even after user interaction).",
+    "Box 4 (Surprise 🎁) photo-tree images are not showing/rendering."
+  ],
+  "isFixRequest": true,
+  "imageRequirements": "## Required Images\n- Warm indoor family photo of a couple holding a smiling baby (IMG_20260211_141324-1.dim_768x853.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-fully-mobile-responsive-apology-website-with-a-dark-emotional-night-sky-aesthetic-softly-glowing-stars-small-moon-romantic-purple-blue-gradients-handwritten-romantic-typography-and-soft-glowing-pink-purple-ui-styling-applied-consistently-across-all-screens",
+      "title": "Create a single-page, fully mobile-responsive apology website with a dark emotional night-sky aesthetic: softly glowing stars, small moon, romantic purple/blue gradients, handwritten romantic typography, and soft glowing pink/purple UI styling applied consistently across all screens.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-landing-screen-with-1-a-cute-kawaii-teddy-bear-sitting-alone-looking-sad-with-slightly-crying-eyes-2-slow-floating-stars-animation-in-the-background-and-3-a-glowing-rounded-primary-button-labeled-exactly-click-me",
+      "title": "Implement the Landing Screen with: (1) a cute kawaii teddy bear sitting alone looking sad with slightly crying eyes, (2) slow floating stars animation in the background, and (3) a glowing rounded primary button labeled exactly: \"Click Me 🥺\".",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-on-clicking-the-landing-button-perform-a-smooth-fade-transition-to-the-main-interactive-section-where-the-background-changes-to-a-romantic-repeating-sorry-pattern-the-word-sorry-repeated-softly-across-the-screen-with-a-subtle-glow",
+      "title": "On clicking the Landing button, perform a smooth fade transition to the main interactive section where the background changes to a romantic repeating \"SORRY\" pattern (the word SORRY repeated softly across the screen with a subtle glow).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-5-glowing-animated-boxes-cards-in-a-beautiful-centered-layout-with-2-rows-2-cards-in-the-first-row-3-cards-in-the-second-row-or-equivalent-visually-balanced-layout-each-card-labeled-exactly-1-apologize-2-guilty-3-pleasing-4-surprise-5-from-the-heart-each-card-must-have-hover-tap-glow-float-animation-and-open-its-corresponding-content-view-when-clicked",
+      "title": "Display 5 glowing animated boxes/cards in a beautiful centered layout with 2 rows (2 cards in the first row, 3 cards in the second row or equivalent visually balanced layout), each card labeled exactly: (1) \"Apologize 🥺\" (2) \"Guilty 💔\" (3) \"Pleasing ❤️\" (4) \"Surprise 🎁\" (5) \"From The Heart ❤️\". Each card must have hover/tap glow/float animation and open its corresponding content view when clicked.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-for-box-1-apologize-show-the-provided-tamil-apology-text-exactly-as-given-with-no-modifications-to-characters-punctuation-spacing-or-emojis-in-a-readable-scrolling-container-modal",
+      "title": "For Box 1 (\"Apologize 🥺\"), show the provided Tamil apology text EXACTLY as given, with no modifications to characters, punctuation, spacing, or emojis, in a readable scrolling container/modal.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-for-box-2-guilty-show-the-provided-tamil-guilty-text-exactly-as-given-with-no-modifications-to-characters-punctuation-spacing-or-emojis-in-a-readable-scrolling-container-modal",
+      "title": "For Box 2 (\"Guilty 💔\"), show the provided Tamil guilty text EXACTLY as given, with no modifications to characters, punctuation, spacing, or emojis, in a readable scrolling container/modal.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-for-box-3-pleasing-when-opened-first-display-the-line-exactly-i-love-you-infinite-times-pondati-and-then-render-the-word-sorry-repeated-2000-times-in-a-beautiful-scrolling-romantic-animated-format-smooth-scrolling-or-animated-marquee-like-presentation",
+      "title": "For Box 3 (\"Pleasing ❤️\"), when opened first display the line exactly: \"I love you infinite times pondati 🥺❤️\" and then render the word \"sorry\" repeated 2000 times in a beautiful scrolling romantic animated format (smooth scrolling or animated marquee-like presentation).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-for-box-4-surprise-display-a-glowing-image-placeholder-area-and-the-text-exactly-attach-our-special-memory-here-allow-the-user-to-upload-select-an-image-and-show-a-preview-in-the-placeholder-add-floating-glowing-hearts-animation-around-the-image-area",
+      "title": "For Box 4 (\"Surprise 🎁\"), display a glowing image placeholder area and the text exactly: \"Attach our special memory here ❤️\"; allow the user to upload/select an image and show a preview in the placeholder; add floating glowing hearts animation around the image area.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-for-box-5-from-the-heart-open-a-soft-glowing-full-screen-letter-view-with-a-slightly-darker-background-and-romantic-spotlight-effect-plus-floating-soft-hearts-display-the-provided-letter-text-exactly-as-given-including-line-breaks-and-the-heart",
+      "title": "For Box 5 (\"From The Heart ❤️\"), open a soft glowing full-screen letter view with a slightly darker background and romantic spotlight effect plus floating soft hearts; display the provided letter text EXACTLY as given (including line breaks and the heart).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-the-user-has-explored-the-interactive-boxes-show-a-final-emotional-section-that-asks-exactly-will-you-accept-my-apology-with-two-glowing-buttons-labeled-exactly-yes-and-no",
+      "title": "After the user has explored the interactive boxes, show a final emotional section that asks exactly: \"Will you accept my apology? 🥺\" with two glowing buttons labeled exactly \"Yes ❤️\" and \"No 💔\".",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-yes-no-outcomes-if-yes-show-an-animation-where-the-teddy-runs-forward-and-hugs-show-a-shower-of-animated-floating-hugs-and-hearts-start-enable-soft-romantic-music-playback-and-display-exactly-thank-you-for-forgiving-me-my-love-if-no-show-the-teddy-looking-sad-and-display-exactly-i-will-keep-trying-until-you-smile-again",
+      "title": "Implement the YES/NO outcomes: If YES, show an animation where the teddy runs forward and hugs, show a shower of animated floating hugs and hearts, start/enable soft romantic music playback, and display exactly: \"Thank you for forgiving me, my love 🥺❤️\". If NO, show the teddy looking sad and display exactly: \"I will keep trying until you smile again 🥺\".",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-display-the-final-end-message-exactly-if-you-are-seeing-this-please-call-me-i-m-waiting-at-the-very-end-of-the-experience",
+      "title": "Display the final end message exactly: \"If you are seeing this… please call me 🥺❤️ I’m waiting.\" at the very end of the experience.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-optional-soft-piano-background-music-with-an-always-available-mute-unmute-button-music-must-not-auto-play-until-the-user-performs-a-gesture-e-g-after-clicking-click-me-or-the-yes-button-to-comply-with-browser-autoplay-policies",
+      "title": "Add optional soft piano background music with an always-available mute/unmute button; music must not auto-play until the user performs a gesture (e.g., after clicking \"Click Me 🥺\" or the YES button) to comply with browser autoplay policies.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-smooth-fade-transitions-between-major-states-landing-boxes-section-box-content-views-final-question-end-message-plus-continuous-floating-heart-animations-across-the-romantic-sections-without-interfering-with-readability-or-tap-targets",
+      "title": "Implement smooth fade transitions between major states (landing → boxes section → box content views → final question → end message), plus continuous floating heart animations across the romantic sections without interfering with readability or tap targets.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-required-static-assets-generated-images-into-the-frontend-public-assets-and-use-them-in-the-ui-1-sad-kawaii-teddy-illustration-2-night-sky-background-with-stars-and-small-moon-3-repeating-sorry-pattern-background",
+      "title": "Add required static assets (generated images) into the frontend public assets and use them in the UI: (1) sad kawaii teddy illustration, (2) night-sky background with stars and small moon, (3) repeating \"SORRY\" pattern background.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-on-the-5-boxes-screen-show-the-continue-button-immediately-from-the-start-without-requiring-the-user-to-open-explore-any-boxes-first",
+      "title": "On the 5-boxes screen, show the \"Continue 💕\" button immediately (from the start), without requiring the user to open/explore any boxes first.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-5-boxes-screen-becomes-usable-immediately-after-clicking-click-me-no-additional-waiting-time-before-the-boxes-and-the-continue-button-can-be-interacted-with",
+      "title": "Ensure the 5-boxes screen becomes usable immediately after clicking \"Click Me 🥺\" (no additional waiting time before the boxes and the Continue button can be interacted with).",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-box-4-surprise-to-display-a-photo-tree-layout-instead-of-the-single-image-upload-ui-using-the-3-uploaded-images-placed-on-branches-keep-the-existing-user-facing-text-attach-our-special-memory-here-unchanged",
+      "title": "Update Box 4 (\"Surprise 🎁\") to display a \"photo tree\" layout instead of the single-image upload UI, using the 3 uploaded images placed on branches. Keep the existing user-facing text \"Attach our special memory here ❤️\" unchanged.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-in-box-4-surprise-when-the-user-clicks-taps-the-tree-or-any-of-the-branch-photos-trigger-a-heart-shower-animation",
+      "title": "In Box 4 (\"Surprise 🎁\"), when the user clicks/taps the tree or any of the branch photos, trigger a heart-shower animation.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-background-audio-track-with-the-tamil-song-requested-by-the-user-aruyirae-manipaya-while-keeping-the-existing-mute-unmute-control-behavior-and-browser-autoplay-compliance-audio-must-not-play-until-a-user-gesture-enables-it",
+      "title": "Replace the current background audio track with the Tamil song requested by the user (\"Aruyirae / Manipaya\") while keeping the existing mute/unmute control behavior and browser autoplay compliance (audio must not play until a user gesture enables it).",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-3-user-uploaded-images-as-static-frontend-assets-and-reference-them-from-box-4-s-photo-tree-layout",
+      "title": "Add the 3 user-uploaded images as static frontend assets and reference them from Box 4’s photo-tree layout.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-box-4-surprise-ui-to-remove-the-photo-tree-layout-and-instead-render-the-3-memory-photos-individually-stacked-one-below-another-in-a-single-column-while-keeping-the-existing-user-facing-text-attach-our-special-memory-here-unchanged",
+      "title": "Update Box 4 (\"Surprise 🎁\") UI to remove the photo-tree layout and instead render the 3 memory photos individually (stacked one below another in a single column), while keeping the existing user-facing text \"Attach our special memory here ❤️\" unchanged.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-preserve-the-heart-shower-interaction-in-box-4-so-that-tapping-clicking-any-individual-memory-photo-triggers-the-existing-heart-shower-burst-animation",
+      "title": "Preserve the heart-shower interaction in Box 4 so that tapping/clicking any individual memory photo triggers the existing heart-shower burst animation.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-box-4-memory-photos-not-rendering-by-ensuring-the-3-referenced-image-assets-exist-in-the-frontend-static-public-assets-and-that-the-img-src-paths-used-in-box4surprise-resolve-correctly-in-production-builds",
+      "title": "Fix Box 4 memory photos not rendering by ensuring the 3 referenced image assets exist in the frontend static public assets and that the <img src> paths used in Box4Surprise resolve correctly in production builds.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-background-music-so-it-reliably-starts-after-a-user-gesture-it-currently-never-starts-while-still-complying-with-browser-autoplay-policies-and-keeping-the-existing-mute-unmute-control-behavior",
+      "title": "Fix background music so it reliably starts after a user gesture (it currently never starts), while still complying with browser autoplay policies and keeping the existing mute/unmute control behavior.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-tamil-song-audio-file-is-present-and-loadable-at-the-exact-path-used-by-the-audio-controller-currently-assets-audio-aruyirae-manipaaya-mp3-or-update-the-reference-to-the-correct-existing-static-asset-path-so-playback-works",
+      "title": "Ensure the Tamil song audio file is present and loadable at the exact path used by the audio controller (currently \"/assets/audio/aruyirae-manipaaya.mp3\"), or update the reference to the correct existing static asset path so playback works.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-newly-uploaded-memory-photo-img-20260211-141324-1-png-as-a-static-frontend-asset-under-the-existing-box-4-memories-folder-and-update-box4surprise-so-at-least-one-of-the-displayed-memory-photos-uses-this-exact-asset-path-and-renders-normally",
+      "title": "Add the newly uploaded memory photo (IMG_20260211_141324-1.png) as a static frontend asset under the existing Box 4 memories folder, and update Box4Surprise so at least one of the displayed memory photos uses this exact asset path and renders normally.",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-box-4-memory-photo-paths-are-consistent-with-the-actual-filenames-in-frontend-public-assets-memories-so-none-of-the-three-memory-photos-fall-back-to-the-error-placeholder-due-to-missing-incorrect-paths",
+      "title": "Ensure Box 4 memory photo paths are consistent with the actual filenames in frontend/public/assets/memories so none of the three memory photos fall back to the error placeholder due to missing/incorrect paths.",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Overall UI/UX theme: dark night-sky background with stars/moon, romantic purple/blue gradients, handwritten font, glowing pink/purple UI, floating hearts, smooth fade transitions, fully mobile responsive",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Landing screen with sad kawaii teddy bear (crying eyes), slow floating stars animation, and 'Click Me 🥺' glowing rounded button transitioning to SORRY pattern background",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Interactive 5-box layout (2 centered rows) with glowing animated boxes that open content views per box",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Box 1 and Box 2: display exact provided Tamil apology/guilt text with no modifications",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Box 3: show 'I love you infinite times pondati 🥺❤️' then render 'sorry' repeated 2000 times in a beautiful scrolling romantic animated format",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Box 4: 'Surprise' memory section with glowing image placeholder, image upload/attachment, and floating glowing hearts around the image",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Box 5: full-screen glowing letter view with darker spotlight background and floating hearts; display exact provided letter text",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Final emotional section: 'Will you accept my apology?' with Yes/No buttons; Yes triggers teddy hug animation, hearts/hugs shower, music, thank-you text; No triggers sad teddy message; end with final message 'If you are seeing this… please call me 🥺❤️ I’m waiting.'",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Optional soft piano background music with mute button",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Make the 5-box screen appear immediately after clicking \"Click Me 🥺\" (remove/shorten any waiting delay causing it to load late)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Background music: use the Tamil song \"Aruyirae / Manipaya\" as the background track (with existing mute/unmute behavior and respecting user-gesture autoplay rules)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Box 4 (Surprise 🎁): remove the photo-tree layout and instead show the 3 memory photos individually (single-single, e.g., stacked one below another); keep the text \"Attach our special memory here ❤️\" and keep the heart-shower animation on tapping each photo",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Fix background music so it starts correctly after a user gesture (it currently never starts) while keeping mute/unmute behavior and autoplay-policy compliance",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Fix Box 4 memory images not showing (the 3 tree/branch images currently do not render)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Box 4 (Surprise 🎁): use the newly uploaded baby-holding photo and ensure it displays normally (as at least one of the 3 memory photos)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Cute romantic animated apology website with teddy landing, 5 interactive boxes, memory upload, and final yes/no scene",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

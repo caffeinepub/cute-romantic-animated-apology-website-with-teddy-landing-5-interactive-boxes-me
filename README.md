@@ -1,2 +1,3 @@
-# cute-romantic-animated-apology-website-with-teddy-landing-5-interactive-boxes-me
-Exported from Caffeine project: Cute romantic animated apology website with teddy landing, 5 interactive boxes, memory upload, and final yes/no scene
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

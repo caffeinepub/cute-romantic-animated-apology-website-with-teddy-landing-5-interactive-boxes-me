@@ -1,0 +1,49 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Integrate new Box 4 memory photo asset and fix photo path consistency",
+  "requirements": [
+    {
+      "id": "REQ-27",
+      "summary": "Add the new uploaded memory photo as a static asset and ensure Box4Surprise displays it as one of the stacked photos with existing heart-burst click behavior.",
+      "acceptanceCriteria": [
+        "A new file exists at frontend/public/assets/memories/IMG_20260211_141324-1.png and is included in the production build output.",
+        "frontend/src/boxes/Box4Surprise.tsx references the new photo using an <img src> that resolves to /assets/memories/IMG_20260211_141324-1.png (or, if the file is renamed, the code reference matches the final filename exactly).",
+        "Opening Box 4 (\"Surprise 🎁\") shows the new uploaded photo as one of the stacked memory photos, with no broken-image icon in a clean production build.",
+        "Clicking/tapping the new photo still triggers the existing heart-shower burst animation."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/memories/IMG_20260211_141324-1.png",
+          "operation": "create",
+          "description": "Add the newly uploaded memory photo as a static public asset under the existing memories folder so it is bundled into the production build output."
+        },
+        {
+          "path": "frontend/public/assets/generated/IMG_20260211_141324-1.dim_768x853.png",
+          "operation": "create",
+          "description": "Add the required generated image asset to the generated assets folder so it can be referenced by the UI as a static asset (e.g., for responsive loading or future reuse) without changing app flow."
+        },
+        {
+          "path": "frontend/src/boxes/Box4Surprise.tsx",
+          "operation": "modify",
+          "description": "Update the Box 4 photos list so one entry uses src '/assets/memories/IMG_20260211_141324-1.png' and renders normally; keep the existing onClick handler so tapping it still triggers the HeartShowerBurst. Also wire in the generated image at frontend/public/assets/generated/IMG_20260211_141324-1.dim_768x853.png in a non-breaking way (e.g., via responsive image attributes) while preserving the required src path for acceptance criteria."
+        }
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "summary": "Ensure all Box 4 memory photo paths match actual filenames in frontend/public/assets/memories so none render the error placeholder due to missing/incorrect paths.",
+      "acceptanceCriteria": [
+        "All three entries in the Box4Surprise photos array resolve to existing files in frontend/public/assets/memories.",
+        "In a production build, all three photos render as images (not placeholders) when Box 4 is opened."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/boxes/Box4Surprise.tsx",
+          "operation": "modify",
+          "description": "Audit and correct the three photo src strings (including case, dashes/underscores, and extensions) to exactly match existing files in frontend/public/assets/memories, ensuring none trigger onError and fall back to the placeholder in a production build."
+        }
+      ]
+    }
+  ]
+}

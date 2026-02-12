@@ -1,0 +1,52 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T10:02:33.434Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 2,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-27",
+        "summary": "Add the newly uploaded memory photo (IMG_20260211_141324-1.png) as a static frontend asset under the existing Box 4 memories folder, and update Box4Surprise so at least one of the displayed memory photos uses this exact asset path and renders normally.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/memories/IMG_20260211_141324-1.png",
+          "frontend/public/assets/generated/IMG_20260211_141324-1.dim_768x853.png",
+          "frontend/src/boxes/Box4Surprise.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/IMG_20260211_141324-1.dim_768x853.png",
+          "frontend/src/boxes/Box4Surprise.tsx"
+        ]
+      },
+      {
+        "id": "REQ-28",
+        "summary": "Ensure Box 4 memory photo paths are consistent with the actual filenames in frontend/public/assets/memories so none of the three memory photos fall back to the error placeholder due to missing/incorrect paths.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/boxes/Box4Surprise.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/boxes/Box4Surprise.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/public/assets/generated/IMG_20260211_141324-1.dim_768x853.png",
+    "frontend/src/boxes/Box4Surprise.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

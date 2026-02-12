@@ -1,0 +1,60 @@
+{
+  "kind": "build_request",
+  "title": "Integrate newly uploaded memory photo into Box 4 (Surprise)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-27",
+      "text": "Add the newly uploaded memory photo (IMG_20260211_141324-1.png) as a static frontend asset under the existing Box 4 memories folder, and update Box4Surprise so at least one of the displayed memory photos uses this exact asset path and renders normally.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-11"
+        ],
+        "quotes": [
+          "I just said start to build",
+          "Just showing normal"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A new file exists at frontend/public/assets/memories/IMG_20260211_141324-1.png and is included in the production build output.",
+        "frontend/src/boxes/Box4Surprise.tsx references the new photo using an <img src> that resolves to /assets/memories/IMG_20260211_141324-1.png (or, if the file is renamed, the code reference matches the final filename exactly).",
+        "Opening Box 4 (\"Surprise 🎁\") shows the new uploaded photo as one of the stacked memory photos, with no broken-image icon in a clean production build.",
+        "Clicking/tapping the new photo still triggers the existing heart-shower burst animation."
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "text": "Ensure Box 4 memory photo paths are consistent with the actual filenames in frontend/public/assets/memories so none of the three memory photos fall back to the error placeholder due to missing/incorrect paths.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-11"
+        ],
+        "quotes": [
+          "I just said start to build"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All three entries in the Box4Surprise photos array resolve to existing files in frontend/public/assets/memories.",
+        "In a production build, all three photos render as images (not placeholders) when Box 4 is opened."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend immutable paths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "Do not add any backend logic; keep backend as-is (single-actor Motoko, no new methods/state).",
+    "Use English for any user-facing text introduced/changed by this build request (do not modify existing mandated texts)."
+  ],
+  "nonGoals": [
+    "Changing the overall screen flow, transitions, or any non-Box-4 content.",
+    "Adding new upload UI or changing Box 4 layout away from the current single-column stacked photos design.",
+    "Changing the background audio track or audio behavior (outside the scope of integrating the uploaded photo)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Warm indoor family photo of a couple holding a smiling baby (IMG_20260211_141324-1.dim_768x853.png)"
+    ],
+    "edits": []
+  }
+}
