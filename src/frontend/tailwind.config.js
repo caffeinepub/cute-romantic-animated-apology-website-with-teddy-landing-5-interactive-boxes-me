@@ -49,9 +49,11 @@ export default {
                     DEFAULT: 'oklch(var(--card))',
                     foreground: 'oklch(var(--card-foreground))'
                 },
-                'glow-pink': 'oklch(var(--glow-pink) / <alpha-value>)',
-                'glow-purple': 'oklch(var(--glow-purple) / <alpha-value>)',
-                'glow-blue': 'oklch(var(--glow-blue) / <alpha-value>)'
+                'valentine-primary': 'oklch(var(--valentine-primary) / <alpha-value>)',
+                'valentine-secondary': 'oklch(var(--valentine-secondary) / <alpha-value>)',
+                'valentine-card': 'oklch(var(--valentine-card))',
+                'valentine-border': 'oklch(var(--valentine-border) / <alpha-value>)',
+                'valentine-text': 'oklch(var(--valentine-text) / <alpha-value>)'
             },
             borderRadius: {
                 lg: 'var(--radius)',
@@ -63,13 +65,12 @@ export default {
             },
             boxShadow: {
                 xs: '0 1px 2px 0 rgba(0,0,0,0.05)',
-                'glow-sm': '0 0 10px oklch(var(--glow-pink) / 0.4)',
-                'glow-md': '0 0 20px oklch(var(--glow-pink) / 0.5)',
-                'glow-lg': '0 0 30px oklch(var(--glow-pink) / 0.6)'
+                'valentine': '0 4px 20px oklch(var(--valentine-primary) / 0.15)',
+                'valentine-lg': '0 8px 30px oklch(var(--valentine-primary) / 0.25)'
             },
             fontFamily: {
-                handwritten: ['Kalam', 'cursive'],
-                romantic: ['Dancing Script', 'cursive']
+                handwritten: ['Quicksand', 'sans-serif'],
+                romantic: ['Pacifico', 'cursive']
             },
             keyframes: {
                 'accordion-down': {

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 9,
-  "summary": "Cute romantic animated apology website with night-sky theme, teddy bear landing, interactive apology boxes, memory section updated to show 3 photos individually (no photo-tree), and final yes/no forgiveness scene with animations and optional music.",
+  "projectStateVersion": 11,
+  "summary": "Completely new cute Valentine’s Day wishes website featuring multiple wishes/sections and floating romantic animations (separate from the existing apology website).",
   "architectural_notes": [
     "Remove or minimize any intentional transition delay between landing and the 5-box section; keep fade but make it feel instant.",
     "Box 4 (Surprise 🎁) should display 3 photos individually (single-single) instead of a tree collage; each photo tap triggers the heart-shower animation.",
@@ -11,8 +11,8 @@
     "Background song never starts (even after user interaction).",
     "Box 4 (Surprise 🎁) photo-tree images are not showing/rendering."
   ],
-  "isFixRequest": true,
-  "imageRequirements": "## Required Images\n- Warm indoor family photo of a couple holding a smiling baby (IMG_20260211_141324-1.dim_768x853.png)",
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Cute Valentine hero illustration with two adorable teddy bears holding a heart balloon on a soft pastel background (valentine-hero.dim_1920x1080.png)\n- Seamless repeating heart pattern background in soft pink/red tones with subtle sparkles (valentine-hearts-pattern.dim_1024x1024.png)\n- Set of 6 cute Valentine sticker-style icons (heart, rose, chocolate, love letter, bow, sparkle) with transparent background (valentine-stickers.dim_1024x1024.png)",
   "existing_features": [
     {
       "id": "feature-create-a-single-page-fully-mobile-responsive-apology-website-with-a-dark-emotional-night-sky-aesthetic-softly-glowing-stars-small-moon-romantic-purple-blue-gradients-handwritten-romantic-typography-and-soft-glowing-pink-purple-ui-styling-applied-consistently-across-all-screens",
@@ -237,6 +237,54 @@
         "REQ-28"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-apology-website-experience-with-a-completely-new-valentine-s-day-wishes-website-do-not-transform-retheme-the-existing-apology-flow-remove-stop-rendering-the-apology-landing-boxes-final-question-outcome-end-screens-in-the-primary-user-journey",
+      "title": "Replace the current apology-website experience with a completely new Valentine’s Day wishes website (do not transform/retheme the existing apology flow; remove/stop rendering the apology landing/boxes/final-question/outcome/end screens in the primary user journey).",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-cute-lovable-valentine-focused-visual-theme-and-apply-it-consistently-across-all-screens-sections-colors-typography-buttons-cards-background-treatments",
+      "title": "Implement a cute, lovable Valentine-focused visual theme and apply it consistently across all screens/sections (colors, typography, buttons, cards, background treatments).",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-single-page-valentine-s-day-wishes-experience-that-contains-multiple-wishes-multiple-distinct-messages-sections-presented-in-an-interactive-way-e-g-card-grid-carousel-or-step-through-sections",
+      "title": "Create a single-page Valentine’s Day wishes experience that contains multiple wishes (multiple distinct messages/sections), presented in an interactive way (e.g., card grid, carousel, or step-through sections).",
+      "reqIds": [
+        "REQ-31"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-floating-romantic-animations-across-the-valentine-site-e-g-floating-hearts-that-do-not-block-taps-clicks-and-do-not-reduce-text-readability",
+      "title": "Add floating romantic animations across the Valentine site (e.g., floating hearts) that do not block taps/clicks and do not reduce text readability.",
+      "reqIds": [
+        "REQ-32"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-required-valentine-static-image-assets-to-the-frontend-as-generated-images-under-frontend-public-assets-generated-and-use-them-in-the-valentine-ui-hero-section-backgrounds-or-illustrations-without-routing-images-through-the-backend",
+      "title": "Add required Valentine static image assets to the frontend as generated images under frontend/public/assets/generated and use them in the Valentine UI (hero/section backgrounds or illustrations) without routing images through the backend.",
+      "reqIds": [
+        "REQ-33"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-valentine-s-day-wishes-website-is-fully-mobile-responsive-with-smooth-transitions-between-major-sections-if-multiple-screens-steps-are-used",
+      "title": "Ensure the Valentine’s Day wishes website is fully mobile-responsive, with smooth transitions between major sections (if multiple screens/steps are used).",
+      "reqIds": [
+        "REQ-34"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -329,10 +377,34 @@
       "summary": "Box 4 (Surprise 🎁): use the newly uploaded baby-holding photo and ensure it displays normally (as at least one of the 3 memory photos)",
       "reqIds": [],
       "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Create a completely new Valentine’s Day wishes website (do not transform/replace the existing apology site)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Valentine’s site theme: cute and lovable romantic styling (Valentine-focused look and feel)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Valentine’s content: multiple wishes (more than one message/section)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Include floating romantic animations (e.g., floating hearts) across the Valentine’s site",
+      "reqIds": [],
+      "status": "pending"
     }
   ],
   "gameProjectType": "none",
-  "projectName": "Cute romantic animated apology website with teddy landing, 5 interactive boxes, memory upload, and final yes/no scene",
+  "projectName": "Cute lovable Valentine’s Day wishes website with multiple wishes and floating animations",
   "clarification_mode": "instant",
   "clarification_rounds": 0
 }

@@ -1,47 +1,232 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Integrate new Box 4 memory photo asset and fix photo path consistency",
+  "title": "Cute Valentine’s Day Wishes (single-page + floating animations)",
   "requirements": [
     {
-      "id": "REQ-27",
-      "summary": "Add the new uploaded memory photo as a static asset and ensure Box4Surprise displays it as one of the stacked photos with existing heart-burst click behavior.",
+      "id": "REQ-29",
+      "summary": "Remove the apology-site primary flow and replace it with the new Valentine wishes experience as the only main journey.",
       "acceptanceCriteria": [
-        "A new file exists at frontend/public/assets/memories/IMG_20260211_141324-1.png and is included in the production build output.",
-        "frontend/src/boxes/Box4Surprise.tsx references the new photo using an <img src> that resolves to /assets/memories/IMG_20260211_141324-1.png (or, if the file is renamed, the code reference matches the final filename exactly).",
-        "Opening Box 4 (\"Surprise 🎁\") shows the new uploaded photo as one of the stacked memory photos, with no broken-image icon in a clean production build.",
-        "Clicking/tapping the new photo still triggers the existing heart-shower burst animation."
+        "Loading the app shows a Valentine’s Day wishes landing/hero experience (not the apology/teddy 'Click Me 🥺' landing).",
+        "The five apology boxes flow is no longer accessible from the main UI flow.",
+        "All visible, user-facing text throughout the new experience is in English."
       ],
       "file_operations": [
         {
-          "path": "frontend/public/assets/memories/IMG_20260211_141324-1.png",
-          "operation": "create",
-          "description": "Add the newly uploaded memory photo as a static public asset under the existing memories folder so it is bundled into the production build output."
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace the current multi-screen apology state machine with a single Valentine wishes page render; remove imports/usages of LandingScreen/MainBoxesScreen/FinalQuestionScreen/OutcomeScreen/EndMessageScreen and any apology-only flow logic."
         },
         {
-          "path": "frontend/public/assets/generated/IMG_20260211_141324-1.dim_768x853.png",
+          "path": "frontend/src/screens/ValentineWishesScreen.tsx",
           "operation": "create",
-          "description": "Add the required generated image asset to the generated assets folder so it can be referenced by the UI as a static asset (e.g., for responsive loading or future reuse) without changing app flow."
+          "description": "Create the new single-page Valentine experience root screen (hero + wishes + CTA/footer) with only English user-facing text, and ensure it becomes the entry experience rendered by App."
+        },
+        {
+          "path": "frontend/src/screens/LandingScreen.tsx",
+          "operation": "delete",
+          "description": "Remove the apology landing screen so it cannot be reached or rendered in the primary user journey."
+        },
+        {
+          "path": "frontend/src/screens/MainBoxesScreen.tsx",
+          "operation": "delete",
+          "description": "Remove the apology boxes screen so the five-box flow is no longer accessible from the main UI."
+        },
+        {
+          "path": "frontend/src/screens/FinalQuestionScreen.tsx",
+          "operation": "delete",
+          "description": "Remove the apology final question screen to fully stop rendering the apology flow."
+        },
+        {
+          "path": "frontend/src/screens/OutcomeScreen.tsx",
+          "operation": "delete",
+          "description": "Remove the apology outcome screen to fully stop rendering the apology flow."
+        },
+        {
+          "path": "frontend/src/screens/EndMessageScreen.tsx",
+          "operation": "delete",
+          "description": "Remove the apology end screen so no apology-specific end content remains in the primary experience."
+        },
+        {
+          "path": "frontend/src/boxes/Box1Apologize.tsx",
+          "operation": "delete",
+          "description": "Remove apology modal content (box 1) to prevent reuse/access."
+        },
+        {
+          "path": "frontend/src/boxes/Box2Guilty.tsx",
+          "operation": "delete",
+          "description": "Remove apology modal content (box 2) to prevent reuse/access."
+        },
+        {
+          "path": "frontend/src/boxes/Box3Pleasing.tsx",
+          "operation": "delete",
+          "description": "Remove apology modal content (box 3) to prevent reuse/access."
         },
         {
           "path": "frontend/src/boxes/Box4Surprise.tsx",
+          "operation": "delete",
+          "description": "Remove apology modal content (box 4) to prevent reuse/access."
+        },
+        {
+          "path": "frontend/src/boxes/Box5FromTheHeart.tsx",
+          "operation": "delete",
+          "description": "Remove apology modal content (box 5) to prevent reuse/access."
+        },
+        {
+          "path": "frontend/src/components/BackgroundAudioController.tsx",
           "operation": "modify",
-          "description": "Update the Box 4 photos list so one entry uses src '/assets/memories/IMG_20260211_141324-1.png' and renders normally; keep the existing onClick handler so tapping it still triggers the HeartShowerBurst. Also wire in the generated image at frontend/public/assets/generated/IMG_20260211_141324-1.dim_768x853.png in a non-breaking way (e.g., via responsive image attributes) while preserving the required src path for acceptance criteria."
+          "description": "Ensure the audio controller is not automatically started by the new Valentine flow (or update defaults so the new experience remains quiet unless explicitly triggered), keeping all user-facing labels in English."
         }
       ]
     },
     {
-      "id": "REQ-28",
-      "summary": "Ensure all Box 4 memory photo paths match actual filenames in frontend/public/assets/memories so none render the error placeholder due to missing/incorrect paths.",
+      "id": "REQ-30",
+      "summary": "Implement and apply a cohesive cute Valentine theme (pastel colors, typography, buttons/cards, backgrounds) across the new single-page experience.",
       "acceptanceCriteria": [
-        "All three entries in the Box4Surprise photos array resolve to existing files in frontend/public/assets/memories.",
-        "In a production build, all three photos render as images (not placeholders) when Box 4 is opened."
+        "All major sections share a cohesive Valentine style (consistent fonts, color palette, button/card styling, shadows/glows).",
+        "Theme is mobile-first and remains readable with animations active."
       ],
       "file_operations": [
         {
-          "path": "frontend/src/boxes/Box4Surprise.tsx",
+          "path": "frontend/src/index.css",
           "operation": "modify",
-          "description": "Audit and correct the three photo src strings (including case, dashes/underscores, and extensions) to exactly match existing files in frontend/public/assets/memories, ensuring none trigger onError and fall back to the placeholder in a production build."
+          "description": "Update global theme variables/utilities and animations to a cute Valentine palette (pastel pinks/reds/creams), improve readability/contrast over patterned backgrounds, and define any additional utility classes needed by the new Valentine sections."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend/adjust Tailwind theme tokens (colors/shadows/animations) as needed to support consistent Valentine styling across buttons, cards, and section treatments."
+        },
+        {
+          "path": "frontend/src/components/GlowingCardGrid.tsx",
+          "operation": "modify",
+          "description": "Refine card styling for a Valentine look (lighter/pastel surfaces, softer borders/shadows) while keeping responsive behavior; reuse it for Valentine wish cards without apology-specific labels."
+        },
+        {
+          "path": "frontend/src/screens/ValentineWishesScreen.tsx",
+          "operation": "modify",
+          "description": "Apply the Valentine theme consistently to hero, wishes area, and any modal/expanded view (typography, button styles, card surfaces, background treatments)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-31",
+      "summary": "Build a single-page interactive multi-wish experience with multiple distinct wishes and mobile-safe navigation between them.",
+      "acceptanceCriteria": [
+        "There are multiple distinct wishes/messages (more than one) presented as separate interactive items/sections.",
+        "Users can navigate between wishes on mobile without layout breaking or overflow issues."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/valentineWishes.ts",
+          "operation": "create",
+          "description": "Add a small in-frontend content module defining multiple distinct Valentine wishes (English only) and any metadata needed for interactive rendering (titles, short preview, full message)."
+        },
+        {
+          "path": "frontend/src/components/WishDetailModal.tsx",
+          "operation": "create",
+          "description": "Create a lightweight modal/overlay component to open a selected wish in a focused view with mobile-friendly scrolling and close controls (no backend usage)."
+        },
+        {
+          "path": "frontend/src/screens/ValentineWishesScreen.tsx",
+          "operation": "modify",
+          "description": "Render wishes as interactive items (e.g., a responsive card grid using the existing GlowingCardGrid) and support opening/closing a wish detail view; ensure mobile navigation and content do not overflow horizontally."
+        },
+        {
+          "path": "frontend/src/components/FadeTransition.tsx",
+          "operation": "modify",
+          "description": "Adjust/extend FadeTransition (if needed) to support smooth in-page transitions (e.g., wish modal open/close) without leaving invisible overlays that block interaction."
+        }
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "summary": "Add floating romantic animations (e.g., hearts/sparkles) that stay non-interactive and preserve text readability.",
+      "acceptanceCriteria": [
+        "Floating hearts (or equivalent romantic particles) are visible on the Valentine screens/sections.",
+        "Animation layers have pointer-events disabled (or equivalent) so all controls remain usable.",
+        "Text remains readable (sufficient contrast and no constant overlap on primary content)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/RomanticFloatingLayer.tsx",
+          "operation": "create",
+          "description": "Create a floating romantic particles layer (hearts/sparkles) designed for the Valentine page; ensure the animation container uses pointer-events-none and tuned opacity/placement to avoid constant overlap on primary text."
+        },
+        {
+          "path": "frontend/src/components/HeartsLayer.tsx",
+          "operation": "modify",
+          "description": "Tune the existing floating hearts implementation for the new Valentine theme (counts/sizes/opacity/speed) and ensure it remains pointer-events-none for non-blocking interactions."
+        },
+        {
+          "path": "frontend/src/screens/ValentineWishesScreen.tsx",
+          "operation": "modify",
+          "description": "Wire RomanticFloatingLayer (and/or the tuned HeartsLayer) into the Valentine page so animations are present across the whole experience while keeping main content in a readable, higher-z layer."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add/adjust animation keyframes and utility classes for romantic floating effects and readability safeguards (e.g., subtle blur/overlay behind text blocks) while keeping motion smooth on mobile."
+        }
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "summary": "Add the required Valentine generated images under frontend/public/assets/generated and use them in the Valentine UI as static assets (no backend routing).",
+      "acceptanceCriteria": [
+        "All filenames listed in imageRequirements.required exist under frontend/public/assets/generated.",
+        "The Valentine UI references the generated assets via correct /assets/generated/... paths and they render in production builds."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/valentine-hero.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated image asset file: frontend/public/assets/generated/valentine-hero.dim_1920x1080.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/valentine-hearts-pattern.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated image asset file: frontend/public/assets/generated/valentine-hearts-pattern.dim_1024x1024.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/valentine-stickers.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated image asset file: frontend/public/assets/generated/valentine-stickers.dim_1024x1024.png."
+        },
+        {
+          "path": "frontend/src/screens/ValentineWishesScreen.tsx",
+          "operation": "modify",
+          "description": "Reference and render the generated assets in the UI (hero illustration and patterned background; optionally sticker sheet as decorative accents) using static public paths to: frontend/public/assets/generated/valentine-hero.dim_1920x1080.png, frontend/public/assets/generated/valentine-hearts-pattern.dim_1024x1024.png, frontend/public/assets/generated/valentine-stickers.dim_1024x1024.png."
+        }
+      ]
+    },
+    {
+      "id": "REQ-34",
+      "summary": "Ensure the Valentine single-page experience is fully mobile responsive with smooth transitions and no interaction-blocking overlays.",
+      "acceptanceCriteria": [
+        "On common mobile widths (e.g., 360px), no horizontal scrolling is required and primary buttons remain reachable.",
+        "If section transitions exist, they animate smoothly without leaving invisible overlays that block interaction."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/screens/ValentineWishesScreen.tsx",
+          "operation": "modify",
+          "description": "Implement mobile-first layout (safe padding, max widths, responsive typography, reachable buttons) and smooth transitions for any in-page navigation (e.g., wish open/close, step-through areas) without creating blocking overlays."
+        },
+        {
+          "path": "frontend/src/components/WishDetailModal.tsx",
+          "operation": "modify",
+          "description": "Ensure modal behavior is mobile-safe: internal scroll only, no horizontal overflow, close button always visible/reachable, and backdrop/overlay never blocks the app after close."
+        },
+        {
+          "path": "frontend/src/components/RomanticFloatingLayer.tsx",
+          "operation": "modify",
+          "description": "Tune animation density/performance for mobile (reduce particle count on small screens if needed) so transitions remain smooth and text remains readable."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add any necessary responsive utility adjustments and motion-reduction considerations (e.g., respect prefers-reduced-motion where feasible) to keep the Valentine site smooth and readable on mobile."
         }
       ]
     }

@@ -1,38 +1,132 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-11T10:02:33.434Z",
+  "generatedAt": "2026-02-14T02:34:40.290Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 2,
-    "implemented": 2,
+    "total": 6,
+    "implemented": 6,
     "items": [
       {
-        "id": "REQ-27",
-        "summary": "Add the newly uploaded memory photo (IMG_20260211_141324-1.png) as a static frontend asset under the existing Box 4 memories folder, and update Box4Surprise so at least one of the displayed memory photos uses this exact asset path and renders normally.",
+        "id": "REQ-29",
+        "summary": "Replace the current apology-website experience with a completely new Valentine’s Day wishes website (do not transform/retheme the existing apology flow; remove/stop rendering the apology landing/boxes/final-question/outcome/end screens in the primary user journey).",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/public/assets/memories/IMG_20260211_141324-1.png",
-          "frontend/public/assets/generated/IMG_20260211_141324-1.dim_768x853.png",
-          "frontend/src/boxes/Box4Surprise.tsx"
+          "frontend/src/App.tsx",
+          "frontend/src/screens/ValentineWishesScreen.tsx",
+          "frontend/src/screens/LandingScreen.tsx",
+          "frontend/src/screens/MainBoxesScreen.tsx",
+          "frontend/src/screens/FinalQuestionScreen.tsx",
+          "frontend/src/screens/OutcomeScreen.tsx",
+          "frontend/src/screens/EndMessageScreen.tsx",
+          "frontend/src/boxes/Box1Apologize.tsx",
+          "frontend/src/boxes/Box2Guilty.tsx",
+          "frontend/src/boxes/Box3Pleasing.tsx",
+          "frontend/src/boxes/Box4Surprise.tsx",
+          "frontend/src/boxes/Box5FromTheHeart.tsx",
+          "frontend/src/components/BackgroundAudioController.tsx"
         ],
         "matchedFiles": [
-          "frontend/public/assets/generated/IMG_20260211_141324-1.dim_768x853.png",
-          "frontend/src/boxes/Box4Surprise.tsx"
+          "frontend/src/App.tsx",
+          "frontend/src/screens/ValentineWishesScreen.tsx",
+          "frontend/src/screens/LandingScreen.tsx",
+          "frontend/src/screens/MainBoxesScreen.tsx",
+          "frontend/src/screens/FinalQuestionScreen.tsx",
+          "frontend/src/screens/OutcomeScreen.tsx",
+          "frontend/src/screens/EndMessageScreen.tsx",
+          "frontend/src/boxes/Box1Apologize.tsx",
+          "frontend/src/boxes/Box2Guilty.tsx",
+          "frontend/src/boxes/Box3Pleasing.tsx",
+          "frontend/src/boxes/Box4Surprise.tsx",
+          "frontend/src/boxes/Box5FromTheHeart.tsx",
+          "frontend/src/components/BackgroundAudioController.tsx"
         ]
       },
       {
-        "id": "REQ-28",
-        "summary": "Ensure Box 4 memory photo paths are consistent with the actual filenames in frontend/public/assets/memories so none of the three memory photos fall back to the error placeholder due to missing/incorrect paths.",
+        "id": "REQ-30",
+        "summary": "Implement a cute, lovable Valentine-focused visual theme and apply it consistently across all screens/sections (colors, typography, buttons, cards, background treatments).",
         "status": "implemented",
         "plannedFiles": [
-          "frontend/src/boxes/Box4Surprise.tsx"
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/GlowingCardGrid.tsx",
+          "frontend/src/screens/ValentineWishesScreen.tsx"
         ],
         "matchedFiles": [
-          "frontend/src/boxes/Box4Surprise.tsx"
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/GlowingCardGrid.tsx",
+          "frontend/src/screens/ValentineWishesScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-31",
+        "summary": "Create a single-page Valentine’s Day wishes experience that contains multiple wishes (multiple distinct messages/sections), presented in an interactive way (e.g., card grid, carousel, or step-through sections).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/content/valentineWishes.ts",
+          "frontend/src/components/WishDetailModal.tsx",
+          "frontend/src/screens/ValentineWishesScreen.tsx",
+          "frontend/src/components/FadeTransition.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/content/valentineWishes.ts",
+          "frontend/src/components/WishDetailModal.tsx",
+          "frontend/src/screens/ValentineWishesScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-32",
+        "summary": "Add floating romantic animations across the Valentine site (e.g., floating hearts) that do not block taps/clicks and do not reduce text readability.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/RomanticFloatingLayer.tsx",
+          "frontend/src/components/HeartsLayer.tsx",
+          "frontend/src/screens/ValentineWishesScreen.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/RomanticFloatingLayer.tsx",
+          "frontend/src/components/HeartsLayer.tsx",
+          "frontend/src/screens/ValentineWishesScreen.tsx",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-33",
+        "summary": "Add required Valentine static image assets to the frontend as generated images under frontend/public/assets/generated and use them in the Valentine UI (hero/section backgrounds or illustrations) without routing images through the backend.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/public/assets/generated/valentine-hero.dim_1920x1080.png",
+          "frontend/public/assets/generated/valentine-hearts-pattern.dim_1024x1024.png",
+          "frontend/public/assets/generated/valentine-stickers.dim_1024x1024.png",
+          "frontend/src/screens/ValentineWishesScreen.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/public/assets/generated/valentine-hero.dim_1920x1080.png",
+          "frontend/public/assets/generated/valentine-hearts-pattern.dim_1024x1024.png",
+          "frontend/public/assets/generated/valentine-stickers.dim_1024x1024.png",
+          "frontend/src/screens/ValentineWishesScreen.tsx"
+        ]
+      },
+      {
+        "id": "REQ-34",
+        "summary": "Ensure the Valentine’s Day wishes website is fully mobile-responsive, with smooth transitions between major sections (if multiple screens/steps are used).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/screens/ValentineWishesScreen.tsx",
+          "frontend/src/components/WishDetailModal.tsx",
+          "frontend/src/components/RomanticFloatingLayer.tsx",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/screens/ValentineWishesScreen.tsx",
+          "frontend/src/components/WishDetailModal.tsx",
+          "frontend/src/components/RomanticFloatingLayer.tsx",
+          "frontend/src/index.css"
         ]
       }
     ]
@@ -42,8 +136,32 @@
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/public/assets/generated/IMG_20260211_141324-1.dim_768x853.png",
+    "frontend/public/assets/generated/valentine-hearts-pattern.dim_1024x1024.png",
+    "frontend/public/assets/generated/valentine-hero.dim_1920x1080.png",
+    "frontend/public/assets/generated/valentine-stickers.dim_1024x1024.png",
+    "frontend/src/App.tsx",
+    "frontend/src/boxes/Box1Apologize.tsx",
+    "frontend/src/boxes/Box2Guilty.tsx",
+    "frontend/src/boxes/Box3Pleasing.tsx",
     "frontend/src/boxes/Box4Surprise.tsx",
+    "frontend/src/boxes/Box5FromTheHeart.tsx",
+    "frontend/src/components/BackgroundAudioController.tsx",
+    "frontend/src/components/ConfettiHeartsHugs.tsx",
+    "frontend/src/components/GlowingCardGrid.tsx",
+    "frontend/src/components/HeartShowerBurst.tsx",
+    "frontend/src/components/HeartsLayer.tsx",
+    "frontend/src/components/RomanticFloatingLayer.tsx",
+    "frontend/src/components/StarsLayer.tsx",
+    "frontend/src/components/WishDetailModal.tsx",
+    "frontend/src/content/valentineWishes.ts",
+    "frontend/src/index.css",
+    "frontend/src/screens/EndMessageScreen.tsx",
+    "frontend/src/screens/FinalQuestionScreen.tsx",
+    "frontend/src/screens/LandingScreen.tsx",
+    "frontend/src/screens/MainBoxesScreen.tsx",
+    "frontend/src/screens/OutcomeScreen.tsx",
+    "frontend/src/screens/ValentineWishesScreen.tsx",
+    "frontend/tailwind.config.js",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

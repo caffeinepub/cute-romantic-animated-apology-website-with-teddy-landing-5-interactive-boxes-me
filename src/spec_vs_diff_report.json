@@ -1,48 +1,82 @@
 {
   "kind": "spec_vs_diff_report",
   "version": "1.0",
-  "generatedAt": "2026-02-11T10:02:33.431Z",
-  "summary": "Box4Surprise.tsx was updated to reference the new memory photo path and to add image error handling/placeholder UI, but the diff shows no new static asset added under frontend/public/assets/memories, so the required image file addition is not implemented. Existence/consistency of the other two memory photo files cannot be verified from the diff summary.",
+  "generatedAt": "2026-02-14T02:34:40.286Z",
+  "summary": "The diff implements a new single-page Valentine wishes UI with a cohesive Valentine theme, multiple wishes with an interactive modal, and a floating romantic animation layer. However, the required generated image assets are not evidenced as added under the specified public assets path, and several apology-site/Tamil/music-related components remain present/modified despite being out of scope.",
   "missing_requirements": [
     {
-      "id": "REQ-27",
-      "requirement": "Add the newly uploaded memory photo (IMG_20260211_141324-1.png) as a static frontend asset under frontend/public/assets/memories and ensure Box4Surprise displays it via /assets/memories/IMG_20260211_141324-1.png.",
-      "reason": "The diff shows Box4Surprise.tsx references /assets/memories/IMG_20260211_141324-1.png, but no new file was added (Added: 0) and there is no evidence that frontend/public/assets/memories/IMG_20260211_141324-1.png exists.",
+      "id": "REQ-33",
+      "requirement": "Add required Valentine static image assets under frontend/public/assets/generated (valentine-hero.dim_1920x1080.png, valentine-hearts-pattern.dim_1024x1024.png, valentine-stickers.dim_1024x1024.png) and reference them via /assets/generated/...",
+      "reason": "The UI references /assets/generated/... image paths, but the diff summary does not show any added files under frontend/public/assets/generated, so asset existence cannot be verified from the provided changes.",
       "evidence": [
-        "File diff summary: \"Added: 0\" / \"ADDED FILES: - none\"",
-        "frontend/src/boxes/Box4Surprise.tsx (references '/assets/memories/IMG_20260211_141324-1.png')"
-      ]
-    },
-    {
-      "id": "REQ-28",
-      "requirement": "Ensure all three Box 4 memory photo paths resolve to existing files in frontend/public/assets/memories so none fall back to an error placeholder.",
-      "reason": "The code now lists three photo paths, but the diff summary does not include the contents of frontend/public/assets/memories (and no files were added), so it cannot be confirmed that all three referenced filenames exist and will render in production rather than falling back to the placeholder.",
-      "evidence": [
-        "File diff summary: \"Added: 0\" / \"ADDED FILES: - none\"",
-        "frontend/src/boxes/Box4Surprise.tsx (photos array references three /assets/memories/*.png/.jpg paths)"
+        "frontend/src/screens/ValentineWishesScreen.tsx (references /assets/generated/valentine-hearts-pattern.dim_1024x1024.png and /assets/generated/valentine-hero.dim_1920x1080.png)"
       ]
     }
   ],
   "hallucinated_features": [
     {
-      "description": "Added image load error handling with a styled placeholder fallback per photo (imageErrors state, onError handler, and placeholder UI).",
-      "reason": "REQ-27/REQ-28 only request adding the new static asset and ensuring correct paths; they do not request introducing new placeholder/error-handling UI behavior.",
+      "description": "Apology-site screens/flow components (LandingScreen/MainBoxesScreen/FinalQuestion/Outcome/EndMessage) and Tamil apology content remain present/modified despite the Valentine site replacing the apology experience and the non-goal of not reusing apology/Tamil texts.",
+      "reason": "BuildRequest scope is to replace the apology experience with a new Valentine wishes site and explicitly says not to reuse or reference the apology-site Tamil texts/prompts/end messages in the new experience. The diff indicates these apology/Tamil components still exist and were modified.",
       "evidence": [
-        "frontend/src/boxes/Box4Surprise.tsx (imageErrors state, handleImageError, conditional placeholder rendering)"
+        "frontend/src/screens/LandingScreen.tsx",
+        "frontend/src/screens/MainBoxesScreen.tsx",
+        "frontend/src/screens/FinalQuestionScreen.tsx",
+        "frontend/src/screens/OutcomeScreen.tsx",
+        "frontend/src/screens/EndMessageScreen.tsx",
+        "frontend/src/boxes/Box1Apologize.tsx",
+        "frontend/src/boxes/Box2Guilty.tsx",
+        "frontend/src/boxes/Box3Pleasing.tsx",
+        "frontend/src/boxes/Box4Surprise.tsx",
+        "frontend/src/boxes/Box5FromTheHeart.tsx",
+        "frontend-file-summaries.txt (describes Tamil apology text and apology prompts/end message)"
       ]
     },
     {
-      "description": "Introduced/changed additional user-facing English text: \"Tap any photo for a surprise 💕\" and placeholder label \"Memory photo {n}\".",
-      "reason": "The BuildRequest did not ask for new copy; it only asked to integrate the uploaded photo and ensure paths are correct. These are new/extra UI texts beyond the stated requirements.",
+      "description": "Background audio controller for Tamil background music and related audio UX logic.",
+      "reason": "The BuildRequest does not request any audio functionality and explicitly avoids apology-site reuse; the diff summary describes Tamil background music behavior.",
       "evidence": [
-        "frontend/src/boxes/Box4Surprise.tsx (\"Tap any photo for a surprise 💕\"; \"Memory photo {index + 1}\")"
+        "frontend/src/components/BackgroundAudioController.tsx",
+        "frontend-file-summaries.txt (describes \"Tamil background music\")"
+      ]
+    },
+    {
+      "description": "Apology-outcome celebration effects (confetti/heart/hug emoji systems) that appear tied to the old YES/NO outcome flow.",
+      "reason": "The Valentine wishes site requirements do not request apology outcome screens or related celebration effects; these components are still modified/present per the diff summary.",
+      "evidence": [
+        "frontend/src/components/ConfettiHeartsHugs.tsx",
+        "frontend/src/components/HeartShowerBurst.tsx",
+        "frontend/src/components/HeartsLayer.tsx",
+        "frontend/src/components/StarsLayer.tsx",
+        "frontend-file-summaries.txt (describes YES outcome celebration and apology flow context)"
       ]
     }
   ],
-  "confidence": 0.74,
+  "confidence": 0.66,
   "changed_files": [
     "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/boxes/Box1Apologize.tsx",
+    "frontend/src/boxes/Box2Guilty.tsx",
+    "frontend/src/boxes/Box3Pleasing.tsx",
     "frontend/src/boxes/Box4Surprise.tsx",
+    "frontend/src/boxes/Box5FromTheHeart.tsx",
+    "frontend/src/components/BackgroundAudioController.tsx",
+    "frontend/src/components/ConfettiHeartsHugs.tsx",
+    "frontend/src/components/GlowingCardGrid.tsx",
+    "frontend/src/components/HeartShowerBurst.tsx",
+    "frontend/src/components/HeartsLayer.tsx",
+    "frontend/src/components/RomanticFloatingLayer.tsx",
+    "frontend/src/components/StarsLayer.tsx",
+    "frontend/src/components/WishDetailModal.tsx",
+    "frontend/src/content/valentineWishes.ts",
+    "frontend/src/index.css",
+    "frontend/src/screens/EndMessageScreen.tsx",
+    "frontend/src/screens/FinalQuestionScreen.tsx",
+    "frontend/src/screens/LandingScreen.tsx",
+    "frontend/src/screens/MainBoxesScreen.tsx",
+    "frontend/src/screens/OutcomeScreen.tsx",
+    "frontend/src/screens/ValentineWishesScreen.tsx",
+    "frontend/tailwind.config.js",
     "project_state.json"
   ]
 }

@@ -1,60 +1,145 @@
 {
   "kind": "build_request",
-  "title": "Integrate newly uploaded memory photo into Box 4 (Surprise)",
+  "title": "Create a completely new cute Valentine’s Day wishes website (multiple wishes + floating animations)",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-27",
-      "text": "Add the newly uploaded memory photo (IMG_20260211_141324-1.png) as a static frontend asset under the existing Box 4 memories folder, and update Box4Surprise so at least one of the displayed memory photos uses this exact asset path and renders normally.",
+      "id": "REQ-29",
+      "text": "Replace the current apology-website experience with a completely new Valentine’s Day wishes website (do not transform/retheme the existing apology flow; remove/stop rendering the apology landing/boxes/final-question/outcome/end screens in the primary user journey).",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-11"
+          "msg-usr-1",
+          "msg-usr-2",
+          "msg-usr-3"
         ],
         "quotes": [
-          "I just said start to build",
-          "Just showing normal"
+          "Completey new",
+          "Cute multiple wishes yes floating",
+          "Build it"
         ]
       },
       "acceptanceCriteria": [
-        "A new file exists at frontend/public/assets/memories/IMG_20260211_141324-1.png and is included in the production build output.",
-        "frontend/src/boxes/Box4Surprise.tsx references the new photo using an <img src> that resolves to /assets/memories/IMG_20260211_141324-1.png (or, if the file is renamed, the code reference matches the final filename exactly).",
-        "Opening Box 4 (\"Surprise 🎁\") shows the new uploaded photo as one of the stacked memory photos, with no broken-image icon in a clean production build.",
-        "Clicking/tapping the new photo still triggers the existing heart-shower burst animation."
+        "Loading the app shows a Valentine’s Day wishes landing/hero experience (not the apology/teddy 'Click Me 🥺' landing).",
+        "The five apology boxes flow is no longer accessible from the main UI flow.",
+        "All visible, user-facing text throughout the new experience is in English."
       ]
     },
     {
-      "id": "REQ-28",
-      "text": "Ensure Box 4 memory photo paths are consistent with the actual filenames in frontend/public/assets/memories so none of the three memory photos fall back to the error placeholder due to missing/incorrect paths.",
+      "id": "REQ-30",
+      "text": "Implement a cute, lovable Valentine-focused visual theme and apply it consistently across all screens/sections (colors, typography, buttons, cards, background treatments).",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-11"
+          "msg-usr-2"
         ],
         "quotes": [
-          "I just said start to build"
+          "Cute multiple wishes yes floating"
         ]
       },
       "acceptanceCriteria": [
-        "All three entries in the Box4Surprise photos array resolve to existing files in frontend/public/assets/memories.",
-        "In a production build, all three photos render as images (not placeholders) when Box 4 is opened."
+        "All major sections share a cohesive Valentine style (consistent fonts, color palette, button/card styling, shadows/glows).",
+        "Theme is mobile-first and remains readable with animations active."
+      ]
+    },
+    {
+      "id": "REQ-31",
+      "text": "Create a single-page Valentine’s Day wishes experience that contains multiple wishes (multiple distinct messages/sections), presented in an interactive way (e.g., card grid, carousel, or step-through sections).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-usr-2"
+        ],
+        "quotes": [
+          "Cute multiple wishes yes floating"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There are multiple distinct wishes/messages (more than one) presented as separate interactive items/sections.",
+        "Users can navigate between wishes on mobile without layout breaking or overflow issues."
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "text": "Add floating romantic animations across the Valentine site (e.g., floating hearts) that do not block taps/clicks and do not reduce text readability.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-usr-2"
+        ],
+        "quotes": [
+          "Cute multiple wishes yes floating"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Floating hearts (or equivalent romantic particles) are visible on the Valentine screens/sections.",
+        "Animation layers have pointer-events disabled (or equivalent) so all controls remain usable.",
+        "Text remains readable (sufficient contrast and no constant overlap on primary content)."
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "text": "Add required Valentine static image assets to the frontend as generated images under frontend/public/assets/generated and use them in the Valentine UI (hero/section backgrounds or illustrations) without routing images through the backend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-usr-1",
+          "msg-usr-2"
+        ],
+        "quotes": [
+          "Completey new",
+          "Cute multiple wishes yes floating"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All filenames listed in imageRequirements.required exist under frontend/public/assets/generated.",
+        "The Valentine UI references the generated assets via correct /assets/generated/... paths and they render in production builds."
+      ]
+    },
+    {
+      "id": "REQ-34",
+      "text": "Ensure the Valentine’s Day wishes website is fully mobile-responsive, with smooth transitions between major sections (if multiple screens/steps are used).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-usr-2"
+        ],
+        "quotes": [
+          "Cute multiple wishes yes floating"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On common mobile widths (e.g., 360px), no horizontal scrolling is required and primary buttons remain reachable.",
+        "If section transitions exist, they animate smoothly without leaving invisible overlays that block interaction."
       ]
     }
   ],
   "constraints": [
     "Frontend immutable paths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
-    "Do not add any backend logic; keep backend as-is (single-actor Motoko, no new methods/state).",
-    "Use English for any user-facing text introduced/changed by this build request (do not modify existing mandated texts)."
+    "Backend must remain a single Motoko actor in backend/main.mo; only add migration.mo if state upgrades are required.",
+    "Use English for all user-facing text in the new Valentine website build request scope."
   ],
   "nonGoals": [
-    "Changing the overall screen flow, transitions, or any non-Box-4 content.",
-    "Adding new upload UI or changing Box 4 layout away from the current single-column stacked photos design.",
-    "Changing the background audio track or audio behavior (outside the scope of integrating the uploaded photo)."
+    "Do not implement Internet Identity login/logout flows for this Valentine site unless explicitly requested later.",
+    "Do not add backend persistence, databases, or external services/APIs for wishes content unless explicitly requested later.",
+    "Do not reuse or reference the apology-site Tamil texts, apology boxes, apology prompts, or apology-specific end messages in the new Valentine experience."
   ],
   "imageRequirements": {
     "required": [
-      "Warm indoor family photo of a couple holding a smiling baby (IMG_20260211_141324-1.dim_768x853.png)"
+      "Cute Valentine hero illustration with two adorable teddy bears holding a heart balloon on a soft pastel background (valentine-hero.dim_1920x1080.png)",
+      "Seamless repeating heart pattern background in soft pink/red tones with subtle sparkles (valentine-hearts-pattern.dim_1024x1024.png)",
+      "Set of 6 cute Valentine sticker-style icons (heart, rose, chocolate, love letter, bow, sparkle) with transparent background (valentine-stickers.dim_1024x1024.png)"
     ],
     "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
   }
 }

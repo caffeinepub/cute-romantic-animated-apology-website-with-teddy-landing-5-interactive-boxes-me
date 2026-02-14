@@ -1,7 +1,7 @@
 {
-  "frontend/src/index.css": "Global styles with romantic night-sky theme using OKLCH colors (purple/pink/blue gradients), handwritten fonts (Kalam, Dancing Script), glow effects, and keyframe animations including the new heartShower animation.",
-  "frontend/tailwind.config.js": "Extended Tailwind configuration with romantic color palette (glow-pink, glow-purple, glow-blue), custom border radii, glow shadows, and handwritten/romantic font families.",
-  "frontend/src/App.tsx": "Main application component managing state machine for five screens (landing, boxes, final-question, outcome, end) with fade transitions and audio controller.",
+  "frontend/src/index.css": "Global styles with cute Valentine pastel theme using OKLCH colors (pinks/creams), Quicksand and Pacifico fonts, and romantic animations.",
+  "frontend/tailwind.config.js": "Extended Tailwind configuration with Valentine color palette, custom shadows, and romantic font families.",
+  "frontend/src/App.tsx": "Main application component that renders the Valentine's Day wishes single-page experience without any state management or routing.",
   "frontend/src/components/FadeTransition.tsx": "Reusable fade transition wrapper component that smoothly animates opacity when mounting/unmounting child components, with pointer-events control to prevent interaction blocking during transitions.",
   "frontend/src/components/StarsLayer.tsx": "Animated stars overlay with 50 randomly positioned twinkling stars that float across the background without blocking interactions.",
   "frontend/src/components/HeartsLayer.tsx": "Floating hearts animation overlay with 15 hearts that rise from bottom to top with random positioning and timing.",
@@ -23,5 +23,9 @@
   "frontend/public/assets/memories/IMG_20260211_141324.png": "Static memory photo asset for Box 4 (first photo in vertical stack).",
   "frontend/public/assets/memories/IMG-20260126-WA0008.jpg": "Static memory photo asset for Box 4 (second photo in vertical stack).",
   "frontend/public/assets/memories/Snapchat-159667476.jpg": "Static memory photo asset for Box 4 (third photo in vertical stack).",
-  "frontend/public/assets/audio/aruyirae-manipaaya.mp3": "Tamil background song audio file for the romantic apology app."
+  "frontend/public/assets/audio/aruyirae-manipaaya.mp3": "Tamil background song audio file for the romantic apology app.",
+  "frontend/src/screens/ValentineWishesScreen.tsx": "Complete Valentine's Day wishes page with hero section, wishes grid, floating animations, and footer; includes modal trigger for detailed wish views.",
+  "frontend/src/content/valentineWishes.ts": "Content module defining 8 distinct Valentine's Day wishes with icons, titles, previews, and full messages in English, with all quotes properly escaped.",
+  "frontend/src/components/WishDetailModal.tsx": "Modal component displaying full Valentine wish content with smooth animations, mobile-safe scrolling, and accessible close controls.",
+  "frontend/src/components/RomanticFloatingLayer.tsx": "Floating animation layer generating hearts and sparkles with pointer-events-none to avoid blocking interactions."
 }

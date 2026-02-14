@@ -2,10 +2,22 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-add-the-newly-uploaded-memory-photo-img-20260211-141324-1-png-as-a-static-frontend-asset-under-the-existing-box-4-memories-folder-and-update-box4surprise-so-at-least-one-of-the-displayed-memory-photos-uses-this-exact-asset-path-and-renders-normally",
-      "featureTitle": "Add the newly uploaded memory photo (IMG_20260211_141324-1.png) as a static frontend asset under the existing Box 4 memories folder, and update Box4Surprise so at least one of the displayed memory photos uses this exact asset path and renders normally.",
+      "featureId": "feature-replace-the-current-apology-website-experience-with-a-completely-new-valentine-s-day-wishes-website-do-not-transform-retheme-the-existing-apology-flow-remove-stop-rendering-the-apology-landing-boxes-final-question-outcome-end-screens-in-the-primary-user-journey",
+      "featureTitle": "Replace the current apology-website experience with a completely new Valentine’s Day wishes website (do not transform/retheme the existing apology flow; remove/stop rendering the apology landing/boxes/final-question/outcome/end screens in the primary user journey).",
       "files": [
-        "frontend/src/boxes/Box4Surprise.tsx"
+        "frontend/src/App.tsx",
+        "frontend/src/boxes/Box1Apologize.tsx",
+        "frontend/src/boxes/Box2Guilty.tsx",
+        "frontend/src/boxes/Box3Pleasing.tsx",
+        "frontend/src/boxes/Box4Surprise.tsx",
+        "frontend/src/boxes/Box5FromTheHeart.tsx",
+        "frontend/src/components/BackgroundAudioController.tsx",
+        "frontend/src/screens/EndMessageScreen.tsx",
+        "frontend/src/screens/FinalQuestionScreen.tsx",
+        "frontend/src/screens/LandingScreen.tsx",
+        "frontend/src/screens/MainBoxesScreen.tsx",
+        "frontend/src/screens/OutcomeScreen.tsx",
+        "frontend/src/screens/ValentineWishesScreen.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -15,15 +27,18 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-27"
+        "REQ-29"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-ensure-box-4-memory-photo-paths-are-consistent-with-the-actual-filenames-in-frontend-public-assets-memories-so-none-of-the-three-memory-photos-fall-back-to-the-error-placeholder-due-to-missing-incorrect-paths",
-      "featureTitle": "Ensure Box 4 memory photo paths are consistent with the actual filenames in frontend/public/assets/memories so none of the three memory photos fall back to the error placeholder due to missing/incorrect paths.",
+      "featureId": "feature-implement-a-cute-lovable-valentine-focused-visual-theme-and-apply-it-consistently-across-all-screens-sections-colors-typography-buttons-cards-background-treatments",
+      "featureTitle": "Implement a cute, lovable Valentine-focused visual theme and apply it consistently across all screens/sections (colors, typography, buttons, cards, background treatments).",
       "files": [
-        "frontend/src/boxes/Box4Surprise.tsx"
+        "frontend/src/components/GlowingCardGrid.tsx",
+        "frontend/src/index.css",
+        "frontend/src/screens/ValentineWishesScreen.tsx",
+        "frontend/tailwind.config.js"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -33,7 +48,87 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-28"
+        "REQ-30"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-single-page-valentine-s-day-wishes-experience-that-contains-multiple-wishes-multiple-distinct-messages-sections-presented-in-an-interactive-way-e-g-card-grid-carousel-or-step-through-sections",
+      "featureTitle": "Create a single-page Valentine’s Day wishes experience that contains multiple wishes (multiple distinct messages/sections), presented in an interactive way (e.g., card grid, carousel, or step-through sections).",
+      "files": [
+        "frontend/src/components/WishDetailModal.tsx",
+        "frontend/src/content/valentineWishes.ts",
+        "frontend/src/screens/ValentineWishesScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-31"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-floating-romantic-animations-across-the-valentine-site-e-g-floating-hearts-that-do-not-block-taps-clicks-and-do-not-reduce-text-readability",
+      "featureTitle": "Add floating romantic animations across the Valentine site (e.g., floating hearts) that do not block taps/clicks and do not reduce text readability.",
+      "files": [
+        "frontend/src/components/HeartsLayer.tsx",
+        "frontend/src/components/RomanticFloatingLayer.tsx",
+        "frontend/src/index.css",
+        "frontend/src/screens/ValentineWishesScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-32"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-required-valentine-static-image-assets-to-the-frontend-as-generated-images-under-frontend-public-assets-generated-and-use-them-in-the-valentine-ui-hero-section-backgrounds-or-illustrations-without-routing-images-through-the-backend",
+      "featureTitle": "Add required Valentine static image assets to the frontend as generated images under frontend/public/assets/generated and use them in the Valentine UI (hero/section backgrounds or illustrations) without routing images through the backend.",
+      "files": [
+        "frontend/src/screens/ValentineWishesScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-33"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-the-valentine-s-day-wishes-website-is-fully-mobile-responsive-with-smooth-transitions-between-major-sections-if-multiple-screens-steps-are-used",
+      "featureTitle": "Ensure the Valentine’s Day wishes website is fully mobile-responsive, with smooth transitions between major sections (if multiple screens/steps are used).",
+      "files": [
+        "frontend/src/components/RomanticFloatingLayer.tsx",
+        "frontend/src/components/WishDetailModal.tsx",
+        "frontend/src/index.css",
+        "frontend/src/screens/ValentineWishesScreen.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-34"
       ],
       "confidence": "high"
     }

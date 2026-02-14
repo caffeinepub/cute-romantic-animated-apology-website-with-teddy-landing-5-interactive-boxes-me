@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Dancing+Script:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Pacifico&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,48 +6,64 @@
 
 @layer base {
   :root {
-    --background: oklch(0.15 0.02 270);
-    --foreground: oklch(0.98 0.01 270);
-    --card: oklch(0.18 0.03 270);
-    --card-foreground: oklch(0.98 0.01 270);
-    --popover: oklch(0.18 0.03 270);
-    --popover-foreground: oklch(0.98 0.01 270);
-    --primary: oklch(0.65 0.25 300);
-    --primary-foreground: oklch(0.98 0.01 270);
-    --secondary: oklch(0.25 0.05 270);
-    --secondary-foreground: oklch(0.98 0.01 270);
-    --muted: oklch(0.25 0.05 270);
-    --muted-foreground: oklch(0.70 0.05 270);
-    --accent: oklch(0.75 0.20 340);
-    --accent-foreground: oklch(0.15 0.02 270);
+    /* Valentine's Day cute pastel theme - Light mode */
+    --background: oklch(0.98 0.01 340);
+    --foreground: oklch(0.25 0.03 340);
+    --card: oklch(0.99 0.005 340);
+    --card-foreground: oklch(0.25 0.03 340);
+    --popover: oklch(0.99 0.005 340);
+    --popover-foreground: oklch(0.25 0.03 340);
+    --primary: oklch(0.65 0.20 350);
+    --primary-foreground: oklch(0.99 0.005 340);
+    --secondary: oklch(0.92 0.03 340);
+    --secondary-foreground: oklch(0.25 0.03 340);
+    --muted: oklch(0.95 0.02 340);
+    --muted-foreground: oklch(0.50 0.03 340);
+    --accent: oklch(0.75 0.15 10);
+    --accent-foreground: oklch(0.99 0.005 340);
     --destructive: oklch(0.55 0.25 25);
-    --destructive-foreground: oklch(0.98 0.01 270);
-    --border: oklch(0.30 0.08 270);
-    --input: oklch(0.30 0.08 270);
-    --ring: oklch(0.65 0.25 300);
-    --radius: 0.5rem;
+    --destructive-foreground: oklch(0.99 0.005 340);
+    --border: oklch(0.88 0.03 340);
+    --input: oklch(0.88 0.03 340);
+    --ring: oklch(0.65 0.20 350);
+    --radius: 1rem;
+
+    /* Valentine custom colors */
+    --valentine-primary: oklch(0.65 0.20 350);
+    --valentine-secondary: oklch(0.75 0.15 10);
+    --valentine-card: oklch(0.99 0.005 340 / 0.9);
+    --valentine-border: oklch(0.85 0.05 350);
+    --valentine-text: oklch(0.35 0.03 340);
   }
 
   .dark {
-    --background: oklch(0.15 0.02 270);
-    --foreground: oklch(0.98 0.01 270);
-    --card: oklch(0.18 0.03 270);
-    --card-foreground: oklch(0.98 0.01 270);
-    --popover: oklch(0.18 0.03 270);
-    --popover-foreground: oklch(0.98 0.01 270);
-    --primary: oklch(0.65 0.25 300);
-    --primary-foreground: oklch(0.98 0.01 270);
-    --secondary: oklch(0.25 0.05 270);
-    --secondary-foreground: oklch(0.98 0.01 270);
-    --muted: oklch(0.25 0.05 270);
-    --muted-foreground: oklch(0.70 0.05 270);
-    --accent: oklch(0.75 0.20 340);
-    --accent-foreground: oklch(0.15 0.02 270);
-    --destructive: oklch(0.55 0.25 25);
-    --destructive-foreground: oklch(0.98 0.01 270);
-    --border: oklch(0.30 0.08 270);
-    --input: oklch(0.30 0.08 270);
-    --ring: oklch(0.65 0.25 300);
+    /* Valentine's Day cute theme - Dark mode */
+    --background: oklch(0.20 0.02 340);
+    --foreground: oklch(0.98 0.01 340);
+    --card: oklch(0.23 0.02 340);
+    --card-foreground: oklch(0.98 0.01 340);
+    --popover: oklch(0.23 0.02 340);
+    --popover-foreground: oklch(0.98 0.01 340);
+    --primary: oklch(0.70 0.20 350);
+    --primary-foreground: oklch(0.98 0.01 340);
+    --secondary: oklch(0.30 0.03 340);
+    --secondary-foreground: oklch(0.98 0.01 340);
+    --muted: oklch(0.30 0.03 340);
+    --muted-foreground: oklch(0.70 0.05 340);
+    --accent: oklch(0.75 0.15 10);
+    --accent-foreground: oklch(0.20 0.02 340);
+    --destructive: oklch(0.60 0.25 25);
+    --destructive-foreground: oklch(0.98 0.01 340);
+    --border: oklch(0.35 0.05 340);
+    --input: oklch(0.35 0.05 340);
+    --ring: oklch(0.70 0.20 350);
+
+    /* Valentine custom colors - dark mode */
+    --valentine-primary: oklch(0.75 0.20 350);
+    --valentine-secondary: oklch(0.80 0.15 10);
+    --valentine-card: oklch(0.25 0.02 340 / 0.9);
+    --valentine-border: oklch(0.40 0.05 350);
+    --valentine-text: oklch(0.85 0.03 340);
   }
 }
 
@@ -57,33 +73,49 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: 'Kalam', cursive;
+    font-family: 'Quicksand', sans-serif;
   }
 }
 
 @layer utilities {
   .font-romantic {
-    font-family: 'Dancing Script', cursive;
+    font-family: 'Pacifico', cursive;
   }
 
   .font-handwritten {
-    font-family: 'Kalam', cursive;
+    font-family: 'Quicksand', sans-serif;
   }
 
-  .text-glow {
-    text-shadow: 0 0 20px oklch(0.75 0.20 340), 0 0 40px oklch(0.65 0.25 300);
+  .text-glow-valentine {
+    text-shadow: 0 0 20px oklch(var(--valentine-primary) / 0.6), 0 0 40px oklch(var(--valentine-primary) / 0.3);
   }
 
-  .glow-pink {
-    box-shadow: 0 0 30px oklch(0.75 0.20 340), 0 0 60px oklch(0.75 0.20 340 / 0.5);
+  .shadow-valentine {
+    box-shadow: 0 4px 20px oklch(var(--valentine-primary) / 0.15), 0 0 40px oklch(var(--valentine-primary) / 0.08);
   }
 
-  .glow-purple {
-    box-shadow: 0 0 30px oklch(0.65 0.25 300), 0 0 60px oklch(0.65 0.25 300 / 0.5);
+  .shadow-valentine-lg {
+    box-shadow: 0 8px 30px oklch(var(--valentine-primary) / 0.25), 0 0 60px oklch(var(--valentine-primary) / 0.15);
   }
 
-  .glow-blue {
-    box-shadow: 0 0 30px oklch(0.60 0.20 240), 0 0 60px oklch(0.60 0.20 240 / 0.5);
+  .bg-valentine-card {
+    background-color: oklch(var(--valentine-card));
+  }
+
+  .border-valentine-border {
+    border-color: oklch(var(--valentine-border));
+  }
+
+  .text-valentine-primary {
+    color: oklch(var(--valentine-primary));
+  }
+
+  .text-valentine-text {
+    color: oklch(var(--valentine-text));
+  }
+
+  .bg-valentine-primary {
+    background-color: oklch(var(--valentine-primary));
   }
 }
 
@@ -94,38 +126,23 @@
   }
   50% {
     opacity: 1;
-    transform: scale(1.2);
-  }
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0) translateX(0);
-  }
-  25% {
-    transform: translateY(-20px) translateX(10px);
-  }
-  50% {
-    transform: translateY(-10px) translateX(-10px);
-  }
-  75% {
-    transform: translateY(-30px) translateX(5px);
+    transform: scale(1.3);
   }
 }
 
 @keyframes floatHeart {
   0% {
-    transform: translateY(100vh) scale(0);
+    transform: translateY(0) translateX(0) rotate(0deg);
     opacity: 0;
   }
   10% {
-    opacity: 1;
+    opacity: 0.8;
   }
   90% {
-    opacity: 1;
+    opacity: 0.8;
   }
   100% {
-    transform: translateY(-100vh) scale(1);
+    transform: translateY(-100vh) translateX(20px) rotate(15deg);
     opacity: 0;
   }
 }
@@ -150,31 +167,14 @@
   }
 }
 
-@keyframes confettiFall {
-  0% {
-    transform: translateY(-100vh) rotate(0deg);
+@keyframes pulse {
+  0%, 100% {
     opacity: 1;
+    transform: scale(1);
   }
-  100% {
-    transform: translateY(100vh) rotate(720deg);
-    opacity: 0;
-  }
-}
-
-@keyframes heartShower {
-  0% {
-    transform: translateY(0) scale(0.5);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(120vh) scale(1.2);
-    opacity: 0;
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
   }
 }
 
@@ -182,26 +182,27 @@
   animation: twinkle 3s ease-in-out infinite;
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
 .animate-floatHeart {
-  animation: floatHeart 8s ease-in-out infinite;
+  animation: floatHeart 12s ease-in-out infinite;
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.5s ease-out;
+  animation: fadeIn 0.6s ease-out;
 }
 
 .animate-slideUp {
-  animation: slideUp 0.6s ease-out;
+  animation: slideUp 0.8s ease-out;
 }
 
-.animate-confettiFall {
-  animation: confettiFall 3s linear forwards;
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
 }
 
-.animate-heartShower {
-  animation: heartShower 2s ease-out forwards;
+/* Prose styling for wish content */
+.prose-valentine {
+  color: oklch(var(--valentine-text));
+}
+
+.prose-valentine p {
+  margin-bottom: 1rem;
 }
